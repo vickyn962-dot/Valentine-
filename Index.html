@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:linear-gradient(135deg,#ff6f91,#ff8fa3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    color:white;
+}
+
+.box{
+    background:rgba(0,0,0,0.4);
+    padding:22px;
+    border-radius:20px;
+    width:92%;
+    max-width:340px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    animation:fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+    margin:5px 0 15px 0;
+    font-size:20px;
+}
+
+input{
+    padding:10px;
+    border:none;
+    border-radius:25px;
+    width:85%;
+    text-align:center;
+    outline:none;
+    font-size:14px;
+}
+
+button{
+    padding:9px 20px;
+    border:none;
+    border-radius:25px;
+    margin:10px 5px;
+    font-weight:bold;
+    cursor:pointer;
+    background:white;
+    color:#ff4d6d;
+    transition:0.25s;
+}
+
+button:active{
+    transform:scale(0.95);
+}
+
+#valentine,#final{
+    display:none;
+}
+
+#noBtn{
+    position:relative;
+    transition:0.25s ease;
+}
+
+#final{
+    animation:pop 0.5s ease forwards;
+}
+
+@keyframes pop{
+    from{transform:scale(0.85);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+/* I Love You Animation */
+.loveText{
+    font-size:20px;
+    font-weight:bold;
+    animation:zoomText 1s ease infinite alternate;
+}
+
+@keyframes zoomText{
+    from{transform:scale(1);}
+    to{transform:scale(1.1);}
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    width:12px;
+    height:12px;
+    background:red;
+    transform:rotate(45deg);
+    animation:floatUp 6s linear infinite;
+}
+.heart::before,
+.heart::after{
+    content:"";
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:red;
+    border-radius:50%;
+}
+.heart::before{top:-6px;}
+.heart::after{left:-6px;}
+
+@keyframes floatUp{
+    0%{bottom:-10px;opacity:1;}
+    100%{bottom:100vh;opacity:0;}
+}
+
+/* Confetti */
+.confetti{
+    position:fixed;
+    width:7px;
+    height:7px;
+    animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="passwordBox">
+    <h2>🔐 Private Access</h2>
+    <p style="font-size:13px;">Enter the secret password</p>
+    <input type="password" id="pass" placeholder="Enter password">
+    <br>
+    <button onclick="checkPass()">Unlock ❤️</button>
+</div>
+
+<div class="box" id="valentine">
+    <h2>Will you be my Valentine? 💖</h2>
+    <button onclick="yesLove()">YES 😊</button>
+    <button id="noBtn" onclick="moveNo()">NO 🙈</button>
+</div>
+
+<div class="box" id="final">
+    <div class="loveText">I love you ❤️</div>
+    <p style="font-size:14px; line-height:20px; margin-top:10px;">
+    Mai tera saath hamesha rahunga ❤️  
+    Khushi ho ya thoda mushkil waqt, main tere saath hi rahunga.  
+    Teri muskaan dekh ke sach me din thoda better ho jata hai 💖  
+
+    <br><br>
+
+    Thank you meri life me aane ke liye.  
+    Agar aaj kal sab thoda sa accha lagta hai,  
+    to usme tera bhi ek chhota sa part hai ✨  
+    </p>
+</div>
+
+<script>
+
+let moveX=0;
+let moveY=0;
+
+function checkPass(){
+    if(document.getElementById("pass").value==="pooja123"){
+        document.getElementById("passwordBox").style.display="none";
+        document.getElementById("valentine").style.display="block";
+    }else{
+        alert("Wrong Password 😜");
+    }
+}
+
+function moveNo(){
+    const btn=document.getElementById("noBtn");
+
+    moveX += (Math.random()*60-30);
+    moveY += (Math.random()*40-20);
+
+    moveX = Math.max(-80, Math.min(80, moveX));
+    moveY = Math.max(-40, Math.min(40, moveY));
+
+    btn.style.transform=`translate(${moveX}px,${moveY}px)`;
+}
+
+function yesLove(){
+    document.getElementById("valentine").style.display="none";
+    document.getElementById("final").style.display="block";
+    startConfetti();
+}
+
+function startConfetti(){
+    for(let i=0;i<100;i++){
+        let conf=document.createElement("div");
+        conf.classList.add("confetti");
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.background=
+        ["yellow","white","pink","red","blue"][Math.floor(Math.random()*5)];
+        document.body.appendChild(conf);
+        setTimeout(()=>{conf.remove();},3000);
+    }
+}
+
+/* Floating hearts */
+setInterval(function(){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},6000);
+},700);
+
+</script>
+
+</body>
+</html>
